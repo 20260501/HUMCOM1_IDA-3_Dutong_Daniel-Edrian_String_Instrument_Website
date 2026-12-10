@@ -1,0 +1,839 @@
+:root {
+    color-scheme: dark;
+    --rich-mahogany: #3c1518ff;
+    --dark-garnet: #69140eff;
+    --rust-brown: #a44200ff;
+    --bronze: #d58936ff;
+    --espresso: #5e3023ff;
+    --ink: #ffffff;
+    --muted: #f3e5da;
+    --line: var(--bronze);
+    --paper: var(--rich-mahogany);
+    --soft: var(--dark-garnet);
+    --mid: var(--espresso);
+    --accent: var(--bronze);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root) {
+    animation: none;
+}
+
+::view-transition-new(root) {
+    animation: 750ms cubic-bezier(0.65, 0, 0.35, 1) both page-transition-wave;
+}
+
+@keyframes page-transition-wave {
+    from {
+        clip-path: polygon(
+            0 0, 0 0, 0 10%, 0 20%, 0 30%, 0 40%,
+            0 50%, 0 60%, 0 70%, 0 80%, 0 90%, 0 100%, 0 100%
+        );
+    }
+    to {
+        clip-path: polygon(
+            0 0, 100% 0, 96% 10%, 100% 20%, 96% 30%, 100% 40%,
+            96% 50%, 100% 60%, 96% 70%, 100% 80%, 96% 90%, 100% 100%, 0 100%
+        );
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 1ms;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+        linear-gradient(rgb(60 21 24 / 76%), rgb(60 21 24 / 76%)),
+        url("./Assets/Autumn Forest Guitar Serenade.png");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--line);
+    outline-offset: 3px;
+}
+
+.shell {
+    width: min(100% - 40px, 1280px);
+    margin: 0 auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+    background: var(--mid);
+}
+
+.header-top {
+    display: flex;
+    min-height: 72px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+.wire-badge,
+.eyebrow {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-wrap {
+    border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3px;
+    margin: 0 auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    list-style: none;
+}
+
+.nav-link {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    font-size: 0.8125rem;
+    text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    border-color: var(--rust-brown);
+    background: var(--bronze);
+    color: var(--rich-mahogany);
+}
+
+.nav-link[aria-current="page"] {
+    border-color: var(--rust-brown);
+    background: var(--soft);
+}
+
+main {
+    min-height: 65vh;
+    padding-top: 32px;
+    padding-bottom: 56px;
+}
+
+.notice {
+    margin-bottom: 24px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+.hero {
+    display: grid;
+    min-height: 320px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    background-color: var(--dark-garnet);
+    background-image:
+        linear-gradient(90deg, rgb(60 21 24 / 82%), rgb(60 21 24 / 58%)),
+        url("./Assets/Autumn Forest Guitar Serenade.png");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: clamp(28px, 5vw, 56px);
+}
+
+.hero-copy h1,
+.hero-copy p {
+    margin: 0;
+}
+
+.hero-copy .button {
+    margin-top: 8px;
+}
+
+h1 {
+    margin: 8px 0 10px;
+    font-size: clamp(2.25rem, 5vw, 3.875rem);
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 1.45rem;
+    line-height: 1.25;
+}
+
+h3 {
+    margin: 0 0 10px;
+    font-size: 1.0625rem;
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.section {
+    margin-top: 28px;
+}
+
+.keep-learning {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.keep-learning-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.keep-learning-copy p {
+    margin-bottom: 0;
+    font-size: 1.25rem;
+}
+
+.keep-learning .button {
+    flex-shrink: 0;
+    min-width: 180px;
+    min-height: 60px;
+    padding: 16px 24px;
+    font-size: 1.125rem;
+}
+
+.section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.section-head h2 {
+    margin: 0;
+}
+
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.card,
+.panel {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--soft);
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card h3,
+.card p {
+    margin: 0;
+}
+
+.card h3 {
+    text-align: center;
+}
+
+.card .plain-link {
+    margin-top: auto;
+    padding-top: 4px;
+}
+
+.card p:last-child,
+.panel p:last-child {
+    margin-bottom: 0;
+}
+
+.placeholder {
+    display: flex;
+    min-height: 110px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: 1px dashed var(--rust-brown);
+    background: var(--mid);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-align: center;
+}
+
+.placeholder.image {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 6px;
+}
+
+.instrument-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 6px;
+    object-fit: cover;
+}
+
+.instrument-image-trigger {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 6px;
+    line-height: 0;
+}
+
+.instrument-image-trigger .instrument-image {
+    margin-bottom: 0;
+    transition: transform 180ms ease;
+}
+
+.instrument-image-trigger:hover .instrument-image,
+.instrument-image-trigger:focus-visible .instrument-image {
+    transform: scale(1.035);
+}
+
+.instrument-modal {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.instrument-modal:target {
+    display: flex;
+}
+
+.instruments-page .instrument-modal:target {
+    animation: 750ms cubic-bezier(0.65, 0, 0.35, 1) page-transition-wave;
+}
+
+.instrument-modal:target .instrument-modal-copy h2,
+.instrument-modal:target .instrument-modal-copy p {
+    animation: instrument-typewriter 350ms steps(45, end) both;
+}
+
+.instrument-modal:target .instrument-modal-copy p {
+    animation-delay: 50ms;
+}
+
+@keyframes instrument-typewriter {
+    from {
+        clip-path: inset(0 0 100% 0);
+    }
+    to {
+        clip-path: inset(0);
+    }
+}
+
+.instrument-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 78%);
+}
+
+.instrument-modal-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: min(900px, 100%);
+    max-height: 90vh;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    overflow: auto;
+    border: 1px solid var(--line);
+    background: var(--soft);
+    box-shadow: 0 12px 48px rgb(0 0 0 / 50%);
+}
+
+.instrument-modal-content > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    max-height: 90vh;
+    object-fit: cover;
+}
+
+.instrument-modal-copy {
+    position: relative;
+    align-self: center;
+    padding: clamp(24px, 4vw, 48px);
+}
+
+.instrument-modal-copy h2 {
+    margin-right: 44px;
+}
+
+.instrument-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--bronze);
+    background: var(--mid);
+    font-size: 1.5rem;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.instrument-modal-close:hover {
+    background: var(--bronze);
+    color: var(--rich-mahogany);
+}
+
+.placeholder.video {
+    min-height: 180px;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 14px;
+}
+
+.lesson-carousel {
+    position: relative;
+    overflow: hidden;
+    background: var(--mid);
+}
+
+.lesson-carousel-slides {
+    position: relative;
+    min-height: 180px;
+    aspect-ratio: 16 / 9;
+}
+
+.lesson-carousel-slide {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.lesson-carousel-slide[hidden] {
+    display: none;
+}
+
+.lesson-carousel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lesson-carousel-slide::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(0 0 0 / 16%), rgb(0 0 0 / 44%));
+    content: "";
+}
+
+.lesson-carousel-caption {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 2px 8px rgb(0 0 0 / 90%);
+}
+
+.lesson-carousel-arrow {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.5rem;
+    text-shadow: 0 2px 6px rgb(0 0 0 / 90%);
+    cursor: pointer;
+}
+
+.lesson-carousel-prev {
+    left: 12px;
+}
+
+.lesson-carousel-next {
+    right: 12px;
+}
+
+.placeholder.audio {
+    min-height: 66px;
+}
+
+.audio-sample {
+    display: block;
+    width: 100%;
+}
+
+.sound-credit {
+    margin: 0;
+    font-size: 0.6875rem;
+    overflow-wrap: anywhere;
+}
+
+.button {
+    display: inline-flex;
+    min-height: 43px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    border: 1px solid var(--bronze);
+    background: var(--bronze);
+    color: var(--rich-mahogany);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.button:hover {
+    border-color: var(--rust-brown);
+    background: var(--bronze);
+    color: var(--rich-mahogany);
+}
+
+.plain-link {
+    font-size: 0.8125rem;
+    font-weight: 700;
+}
+
+.page-heading {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+select,
+input {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--mid);
+    color: var(--ink);
+    font: inherit;
+}
+
+input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.steps {
+    margin: 0;
+    padding-left: 1.5rem;
+}
+
+.steps li {
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 1px solid var(--line);
+}
+
+.timeline {
+    margin-left: 10px;
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+}
+
+.timeline .card {
+    position: relative;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.timeline .card::before {
+    position: absolute;
+    top: 22px;
+    left: -30px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--line);
+    background: var(--accent);
+    content: "";
+}
+
+.timeline-feature {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 16px;
+}
+
+.timeline-instrument-row {
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.timeline-instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 16px;
+}
+
+.timeline-instrument-grid .timeline-instrument-link {
+    width: 100%;
+}
+
+.timeline-feature .timeline-instrument-link {
+    display: flex;
+    width: min(100%, 360px);
+    min-height: 56px;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px;
+    border: 1px solid var(--bronze);
+    background: var(--mid);
+    color: var(--ink);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.timeline-feature .timeline-instrument-link:hover,
+.timeline-feature .timeline-instrument-link:focus-visible {
+    background: var(--bronze);
+    color: var(--rich-mahogany);
+}
+
+.table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+}
+
+table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--soft);
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+.footer {
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8125rem;
+}
+
+@media (max-width: 900px) {
+    .grid-4,
+    .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .shell {
+        width: min(100% - 32px, 1280px);
+    }
+
+    .header-top {
+        min-height: 62px;
+    }
+
+    .nav-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .hero-copy {
+        padding: 28px 24px;
+    }
+
+    .hero {
+        background-image:
+            linear-gradient(180deg, rgb(60 21 24 / 82%), rgb(60 21 24 / 58%)),
+            url("./Assets/Autumn Forest Guitar Serenade.png");
+    }
+
+    .instrument-modal {
+        padding: 12px;
+    }
+
+    .instrument-modal-content {
+        grid-template-columns: 1fr;
+        max-height: 92vh;
+    }
+
+    .instrument-modal-content > img {
+        height: auto;
+        min-height: 0;
+        max-height: 38vh;
+        aspect-ratio: 4 / 3;
+    }
+
+    .instrument-modal-copy {
+        padding: 24px;
+    }
+
+    .grid-3,
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .section-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 440px) {
+    .grid-4,
+    .filters {
+        grid-template-columns: 1fr;
+    }
+
+    .wire-badge {
+        display: none;
+    }
+}
+
+@media (max-width: 680px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .keep-learning {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .instrument-image-trigger .instrument-image {
+        transition: none;
+    }
+
+    .instruments-page .instrument-modal:target {
+        animation: none;
+    }
+
+    .instrument-modal:target .instrument-modal-copy h2,
+    .instrument-modal:target .instrument-modal-copy p {
+        animation: none;
+        clip-path: none;
+    }
+}
